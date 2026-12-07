@@ -42,12 +42,21 @@
     background: var(--bg);
     border: 2px solid var(--vio);
     transform: rotate(45deg);
+    transition: background .25s, border-color .25s, box-shadow .25s, transform .25s;
   }
 
   &.now::before {
     border-color: var(--mag);
     background: var(--mag);
     box-shadow: 0 0 14px var(--mag);
+  }
+
+  &:hover::before,
+  &.active::before {
+    border-color: var(--cyan);
+    background: var(--cyan);
+    box-shadow: 0 0 14px var(--cyan);
+    transform: rotate(45deg) scale(1.25);
   }
 
   header {
