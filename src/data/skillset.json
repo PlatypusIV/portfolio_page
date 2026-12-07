@@ -1,76 +1,11 @@
 [
-    {
-        "title": "nodejs",
-        "imageSource": "skills/node.png"
-    },
-    {
-        "title": "react",
-        "imageSource": "skills/react.png"
-    },
-    {
-        "title": "html",
-        "imageSource": "skills/html.png"
-    },
-    {
-        "title": "css",
-        "imageSource": "skills/css.png"
-    },
-    {
-        "title": "godot",
-        "imageSource": "skills/godot.png"
-    },
-    {
-        "title": "csharp",
-        "imageSource": "skills/c-sharp.png"
-    },
-    {
-        "title": "docker",
-        "imageSource": "skills/docker.png"
-    }
-    ,
-    {
-        "title": "postgres",
-        "imageSource": "skills/psql.png"
-    }
-    ,
-    {
-        "title": "express.js",
-        "imageSource": "skills/express.png"
-    },
-    {
-        "title": "java",
-        "imageSource": "skills/java.png"
-    },
-    {
-        "title": "spring",
-        "imageSource": "skills/spring.png"
-    },
-    {
-        "title": "c++",
-        "imageSource": "skills/cpp.png"
-    },
-    {
-        "title": "typescript",
-        "glyph": "TS"
-    },
-    {
-        "title": "vue",
-        "glyph": "Vue"
-    },
-    {
-        "title": "quarkus",
-        "glyph": "Qk"
-    },
-    {
-        "title": "mariadb",
-        "glyph": "MDB"
-    },
-    {
-        "title": "aws",
-        "glyph": "AWS"
-    },
-    {
-        "title": "claude code",
-        "glyph": "CC"
-    }
+    {"key": "ai", "title": "AI & agentic development",
+     "note": "I use AI agents as part of everyday engineering: from building LLM-powered features to designing the pipelines and tools that let agents help ship software.",
+     "items": ["Claude Code / AI-assisted development", "Agentic pipelines", "LLM APIs & chatbots", "MCP & tool building"]},
+    {"key": "front", "title": "Frontend", "items": ["TypeScript", "React", "Vue", "HTML", "CSS"]},
+    {"key": "back", "title": "Backend", "items": ["Java", "Spring", "Quarkus", "Node.js", "Express.js", "BPMN"]},
+    {"key": "data", "title": "Data & messaging", "items": ["PostgreSQL", "MariaDB", "Kafka", "RabbitMQ"]},
+    {"key": "ops", "title": "Cloud & DevOps", "items": ["AWS", "Docker", "Kubernetes"]},
+    {"key": "desk", "title": "Desktop development", "items": ["C++", "Rust", "raylib", "SDL"]},
+    {"key": "game", "title": "Game development", "items": ["Godot", "C#"]}
 ]
