@@ -1,82 +1,99 @@
-@import "../../vars.css";
+@use "../../styles/layout";
+@use "../../styles/panel";
 
-.container {
-    color: var(--colors-text);
-    margin-top: 120px;
-    background-color: var(--colors-primary);
-    display: flex;
-    flex-direction: row;
-    justify-content: space-evenly;
-    padding: 58px 10%;
-    gap: 10px;
+.contact {
+  @include layout.band;
+  background: linear-gradient(180deg, transparent, rgba(155, 107, 255, .12));
+  border-top: 1px solid var(--edge);
 }
 
-.text h2 {
-    font-size: 80px;
-    font-weight: 700;
-    letter-spacing: 4px;
+.wrap {
+  @include layout.wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 40px;
+  align-items: center;
 }
 
-.text p {
-    font-size: 40px;
-    font-weight: 400;
-    letter-spacing: 2px;
+.lead {
+  color: var(--muted);
+  font-size: 17px;
+  max-width: 46ch;
 }
 
-.links {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    list-style: none;
-    gap: 26px;
-}
+.clist {
+  display: grid;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
 
-.links li {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
+  svg {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    stroke: var(--mag);
+    fill: none;
+    stroke-width: 1.7;
+  }
 
-.links li a {
-    color: var(--colors-text);
+  a {
+    font-weight: 500;
     text-decoration: none;
-    font-size: 30px;
-    font-weight: 400;
-    letter-spacing: 1.5px;
-    word-wrap: break-word;
+    overflow-wrap: normal;
+    flex: 1 1 auto;
+
+    &:hover {
+      color: var(--cyan);
+    }
+  }
 }
 
-@media screen and (max-width: 830px){
-    .container {
-        flex-direction: column;
-        gap:23px;
-        
-    }
+.glow {
+  @include panel.glow(".cut");
+}
 
-    .text {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        text-wrap: wrap;
-        font-size: medium;
-    }
+.cut {
+  @include panel.cut;
+}
 
-    .text h2 {
-        font-size: 30px;
-    }
+.in {
+  @include panel.cutInner;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  flex-wrap: wrap;
+}
 
-    .text p {
-        font-size: 20px;
+.copy {
+  background: none;
+  border: 1px solid var(--edge);
+  color: var(--muted);
+  font: 600 13px var(--disp);
+  min-height: 36px;
+  padding: 0 12px;
+  cursor: pointer;
 
-    }
+  &:hover {
+    color: var(--ink);
+    border-color: var(--vio);
+  }
+}
 
-    .links {
-        align-items: start;
-    }
+.footer {
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 22px 0;
+}
 
-    .links li a {
-        text-wrap: wrap;
-        word-wrap: break-word;
-        font-size: 18px;
-    }
+.footerWrap {
+  @include layout.wrap;
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    grid-template-columns: 1fr;
+  }
 }
