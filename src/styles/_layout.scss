@@ -4,3 +4,8 @@
   margin: 0 auto;
   padding: 0 max(5vw, 16px);
 }
+
+// Vertical rhythm for a page section.
+@mixin band {
+  padding: clamp(56px, 8vw, 104px) 0;
+}

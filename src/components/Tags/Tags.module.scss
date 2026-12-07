@@ -1,0 +1,17 @@
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0;
+  margin: 14px 0 0;
+
+  li {
+    font: 600 13px var(--disp);
+    padding: 3px 10px;
+    border: 1px solid var(--edge);
+    color: var(--ink);
+    background: rgba(155, 107, 255, .1);
+    margin: 0;
+  }
+}
