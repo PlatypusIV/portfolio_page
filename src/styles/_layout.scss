@@ -1,0 +1,6 @@
+// Centred page column shared by every section.
+@mixin wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px);
+}
