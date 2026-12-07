@@ -7,7 +7,7 @@ export default function Hero():JSX.Element {
   return (<section className={style.container}>
     <div className={style.content}>
         <h1>Hello! I am Herbert!</h1>
-        <p>I am a fullstack software engineer/developer, with 5 years of professional experience.</p>
+        <p>I&apos;m a full stack software engineer with 6+ years of professional experience, working across Java, TypeScript and AI-assisted, agentic development. Currently open to new opportunities.</p>
         {/* <a href="mailto:hkymera2@gmail.com">Contact email</a> */}
     </div>
     <div className={style.imageContainer}>

@@ -5,12 +5,17 @@ Order: M1 → M3 → M2 → M4
 
 ## M1 — Update information
 Goal: everything on the page is current and accurate.
-- [ ] Collect career updates since Mar 2025 (roles, dates, achievements, tech used)
-- [ ] Add new job(s) to `src/data/history.json` + logos in `assets/history/`
-- [ ] Rewrite existing job bullets to show impact (what, scale, result)
-- [ ] Update the hero intro in `Hero.tsx` (years of experience, current focus, "open to work")
+- [x] Collect career updates since Mar 2025 (roles, dates, achievements, tech used)
+- [x] Add new job(s) to `src/data/history.json` + logos in `assets/history/`
+  - Yester Ltd (Jun–Dec 2026) shown with a text badge (no logo)
+  - New skills added without icons (initials tiles): TypeScript, Vue, Quarkus, MariaDB, AWS, Claude Code
+- [x] Rewrite existing job bullets to show impact (what, scale, result) — wording polished, no new facts
+- [x] Update the hero intro in `Hero.tsx` (years of experience, current focus, "open to work")
 - [ ] Review `projects.json`: update Spell Tapper status, replace "Test assignment" descriptions, decide on unused projects (Dad Joke app, Game Jam tower defense, Tarfs page)
-- [ ] Verify contact links (email, LinkedIn, GitHub)
+  - [x] Removed Ticketing-system; Conferencial now "Small technical assignment I did."
+  - [ ] Spell Tapper status (still "WIP"?)
+  - [ ] Unused projects: show or delete their images (Dad Joke app, Game Jam tower defense, Tarfs page)
+- [x] Verify contact links (email, LinkedIn, GitHub)
 
 ## M3 — Skill categories + AI / agentic skills
 Goal: skills read as a structured profile, not a loose list of icons.

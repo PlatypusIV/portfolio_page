@@ -48,5 +48,29 @@
     {
         "title": "c++",
         "imageSource": "skills/cpp.png"
+    },
+    {
+        "title": "typescript",
+        "glyph": "TS"
+    },
+    {
+        "title": "vue",
+        "glyph": "Vue"
+    },
+    {
+        "title": "quarkus",
+        "glyph": "Qk"
+    },
+    {
+        "title": "mariadb",
+        "glyph": "MDB"
+    },
+    {
+        "title": "aws",
+        "glyph": "AWS"
+    },
+    {
+        "title": "claude code",
+        "glyph": "CC"
     }
 ]
