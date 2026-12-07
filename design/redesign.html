@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Herbert-Ken Ümera — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: night-city neon, confident and technical, but readable for recruiters.
+   IDEA: the page behaves like a HUD readout over a neon skyline: clipped panels, glowing edges, scan lines.
+   PICTURE: Herbert's portrait in a cut-corner neon frame over the city skyline from the current site.
+   COLOUR and TYPE: near-black violet ground, magenta + cyan neon, violet support; Chakra Petch display + IBM Plex Sans body.
+   LAYOUT: full-bleed hero, then timeline, category grid, categorised projects, AI tooling lanes, contact band; stacks below 760px. */
+:root{color-scheme:dark;--bg:#0b0614;--bg2:#120a20;--panel:#150c26;--edge:#33204f;--ink:#f1ecff;--muted:#b3a6d4;--mag:#ff2fd2;--cyan:#26e7ff;--vio:#9b6bff;--c:16px;--disp:"Chakra Petch",system-ui,sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(rgba(155,107,255,.07) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(155,107,255,.07) 1px,transparent 1px) 0 0/48px 48px;
+  mask:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%);animation:drift 30s linear infinite}
+@keyframes drift{to{background-position:0 48px,48px 0}}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:"Chakra Petch",sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.5vw,48px);margin-bottom:28px}
+h2 span{color:var(--cyan);text-shadow:0 0 18px rgba(38,231,255,.55)}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding:clamp(56px,8vw,104px) 0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+
+/* cut-corner panels: outer = edge colour, inner = fill */
+.cut{clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));background:var(--edge);padding:1px}
+.cut>.in{clip-path:inherit;background:var(--panel);height:100%}
+.glow>.cut{height:100%}
+.glow{transition:filter .3s,transform .3s}
+.glow:hover{filter:drop-shadow(0 0 10px rgba(255,47,210,.55));transform:translateY(-3px)}
+.glow:hover .cut{background:linear-gradient(135deg,var(--mag),var(--cyan))}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(11,6,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--edge)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
+.logo{font:700 20px "Chakra Petch";text-decoration:none;letter-spacing:.5px}
+.logo b{color:var(--mag);text-shadow:0 0 12px var(--mag)}
+.links{display:flex;gap:28px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;color:var(--muted);font-weight:500;position:relative;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.links a::after{content:"";position:absolute;left:0;right:100%;bottom:4px;height:2px;background:var(--cyan);box-shadow:0 0 8px var(--cyan);transition:right .25s}
+.links a:hover::after{right:0}
+.menu{display:none;background:none;border:1px solid var(--edge);color:var(--ink);width:44px;height:44px;cursor:pointer;font-size:20px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--edge)}
+.hero::before{content:"";position:absolute;inset:0;background:url(img/city.png) center/cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,var(--bg) 8%,rgba(11,6,20,.75) 50%,rgba(11,6,20,.35)),repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px)}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:min(88vh,760px);padding-block:56px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:6px 14px;border:1px solid rgba(38,231,255,.5);color:var(--cyan);font:600 14px "Chakra Petch";margin-bottom:22px;background:rgba(38,231,255,.07)}
+.status i{width:9px;height:9px;border-radius:50%;background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+.hello{font:600 20px "Chakra Petch";color:var(--muted)}
+h1{font-size:clamp(44px,7.4vw,92px);font-weight:700;margin:6px 0 14px;text-shadow:0 0 28px rgba(255,47,210,.45)}
+.glitch{position:relative;display:inline-block}
+.glitch::before,.glitch::after{content:attr(data-text) / "";position:absolute;inset:0;opacity:0;pointer-events:none}
+.glitch::before{color:var(--cyan);animation:g1 1s steps(2) .3s 1}
+.glitch::after{color:var(--mag);animation:g2 1s steps(2) .35s 1}
+.glitch:hover::before{animation:g1 .7s steps(2) 1}.glitch:hover::after{animation:g2 .7s steps(2) 1}
+@keyframes g1{0%{opacity:.9;transform:translate(-5px);clip-path:inset(8% 0 62% 0)}30%{clip-path:inset(58% 0 12% 0);transform:translate(4px)}60%{clip-path:inset(30% 0 42% 0);transform:translate(-3px)}99%{opacity:.9}100%{opacity:0;transform:none}}
+@keyframes g2{0%{opacity:.9;transform:translate(5px);clip-path:inset(70% 0 6% 0)}30%{clip-path:inset(14% 0 66% 0);transform:translate(-4px)}60%{clip-path:inset(46% 0 28% 0);transform:translate(3px)}99%{opacity:.9}100%{opacity:0;transform:none}}
+.role{font:600 clamp(20px,2.4vw,26px) "Chakra Petch";color:var(--cyan);margin-bottom:18px}
+.intro{font-size:17px;color:var(--muted);max-width:56ch;margin-bottom:30px}
+.ctas{display:flex;flex-wrap:wrap;gap:14px}
+.btn{--c:10px;display:inline-flex;align-items:center;min-height:48px;padding:0 24px;font:700 16px "Chakra Petch";text-decoration:none;letter-spacing:.4px;
+  clip-path:polygon(0 0,calc(100% - var(--c)) 0,100% var(--c),100% 100%,var(--c) 100%,0 calc(100% - var(--c)));transition:filter .25s,background .25s}
+.btn:focus-visible{outline:none;box-shadow:inset 0 0 0 3px var(--ink)}
+.btn.pri{background:var(--mag);color:#14051a}
+.btn.pri:hover{filter:drop-shadow(0 0 14px var(--mag)) brightness(1.1)}
+.btn.sec{background:rgba(38,231,255,.1);color:var(--cyan);box-shadow:inset 0 0 0 1px var(--cyan)}
+.btn.sec:focus-visible{box-shadow:inset 0 0 0 3px var(--ink)}
+.btn.sec:hover{background:rgba(38,231,255,.2)}
+.portrait{position:relative;--c:28px;filter:drop-shadow(0 0 22px rgba(155,107,255,.45))}
+.portrait .cut{background:linear-gradient(160deg,var(--cyan),var(--vio) 45%,var(--mag))}
+.portrait .in{background:radial-gradient(circle at 50% 35%,#2b1350,#0d0718 70%);aspect-ratio:4/5;overflow:hidden}
+.portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;transform:scale(1.35);transform-origin:50% 25%}
+.tick{position:absolute;width:26px;height:26px;border:2px solid var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.tick.a{top:-10px;left:-10px;border-right:0;border-bottom:0}.tick.b{bottom:-10px;right:-10px;border-left:0;border-top:0}
+.facts{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;color:var(--muted);font-size:15px}
+.facts b{font:700 22px "Chakra Petch";color:var(--ink);margin-right:6px}
+
+/* experience timeline */
+.tl{list-style:none;margin:0;padding:0 0 0 30px;position:relative;display:grid;gap:22px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--mag),var(--vio) 40%,var(--edge))}
+.job{position:relative}
+.job::before{content:"";position:absolute;left:-30px;top:26px;width:16px;height:16px;background:var(--bg);border:2px solid var(--vio);transform:rotate(45deg)}
+.job.now::before{border-color:var(--mag);background:var(--mag);box-shadow:0 0 14px var(--mag)}
+.job .in{padding:22px 26px}
+.job header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;align-items:baseline;margin-bottom:10px}
+.job h3{font-size:24px}
+.job h3 small{display:block;font:500 16px "IBM Plex Sans";color:var(--cyan);margin-top:6px}
+.when{font:600 15px "Chakra Petch";color:var(--muted);white-space:nowrap}
+.job ul{margin:0;padding-left:20px;color:var(--muted)}
+.job li{margin:4px 0}
+.job li::marker{color:var(--mag)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:14px 0 0}
+.tags li{font:600 13px "Chakra Petch";padding:3px 10px;border:1px solid var(--edge);color:var(--ink);background:rgba(155,107,255,.1);margin:0}
+
+/* skills */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.cat .in{padding:22px 24px 24px}
+.cat h3{display:flex;align-items:center;gap:12px;font-size:22px;margin-bottom:16px}
+.cat h3 svg{width:30px;height:30px;flex:none;stroke:var(--cyan);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 6px rgba(38,231,255,.6))}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{padding:7px 12px;font-weight:500;font-size:15px;background:var(--bg2);border:1px solid var(--edge)}
+.cat.ai{grid-column:1/-1}
+.cat.ai .cut{background:linear-gradient(90deg,var(--mag),var(--vio),var(--cyan))}
+.cat.ai .in{background:linear-gradient(120deg,#22093a,var(--panel) 60%)}
+.cat.ai h3 svg{stroke:var(--mag);filter:drop-shadow(0 0 6px rgba(255,47,210,.7))}
+.cat.ai .chips li{border-color:rgba(255,47,210,.45);background:rgba(255,47,210,.08)}
+.cat.ai p{color:var(--muted);margin:-4px 0 16px;max-width:70ch}
+
+/* projects */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:22px}
+.proj .in{display:flex;flex-direction:column}
+.shot{aspect-ratio:16/10;overflow:hidden;position:relative;border-bottom:1px solid var(--edge)}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.proj:hover .shot img{transform:scale(1.05)}
+.shot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none}
+.pbody{padding:20px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.pbody h3{font-size:22px}
+.pbody p{color:var(--muted)}
+.pbody .tags{margin:0}
+.plinks{display:flex;gap:18px;margin-top:auto;padding-top:6px}
+.plinks a{font:700 15px "Chakra Petch";color:var(--cyan);text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
+.plinks a:hover{text-shadow:0 0 10px var(--cyan)}
+
+/* project categories */
+.hand{--acc:var(--cyan)}.aiw{--acc:var(--mag)}.pipe{--acc:var(--vio)}
+.pgroup{margin-bottom:48px}
+.pgroup[hidden]{display:none}
+.ghead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--edge)}
+.ghead svg{width:32px;height:32px;flex:none;stroke:var(--acc);fill:none;stroke-width:1.6;filter:drop-shadow(0 0 6px var(--acc))}
+.ghead div{flex:1 1 260px}
+.ghead h3{font-size:24px}
+.ghead p{color:var(--muted);font-size:15px;margin-top:4px}
+.count{font:700 14px var(--disp);color:var(--acc);border:1px solid var(--acc);padding:2px 10px;white-space:nowrap}
+.badge{position:absolute;top:12px;left:12px;z-index:1;font:700 12px var(--disp);padding:4px 10px;background:rgba(11,6,20,.85);color:var(--acc);border:1px solid var(--acc)}
+.empty{border:1px dashed var(--acc);background:rgba(21,12,38,.55);padding:20px 22px;display:flex;flex-direction:column;gap:12px;min-height:100%}
+.sk{display:block;height:12px;background:linear-gradient(90deg,var(--edge),#4a2f70,var(--edge));background-size:200% 100%;animation:shim 2.4s linear infinite;opacity:.8}
+.sk.img{height:auto;aspect-ratio:16/10}.sk.t{width:60%;height:18px}.sk.w80{width:80%}.sk.w50{width:50%}
+.skt{display:flex;gap:6px}.skt .sk{width:56px;height:22px}
+.empty p{font:700 15px var(--disp);color:var(--acc);margin-top:auto;display:flex;align-items:center;gap:8px}
+.empty p::before{content:"";width:8px;height:8px;background:var(--acc);box-shadow:0 0 8px var(--acc);animation:pulse 2s ease-in-out infinite}
+@keyframes shim{to{background-position:-200% 0}}
+
+/* AI tooling */
+.tooling{border-top:1px solid var(--edge);background:linear-gradient(180deg,rgba(255,47,210,.06),transparent 60%)}
+.tooling .lead{color:var(--muted);font-size:17px;max-width:62ch;margin:-12px 0 32px}
+.lanes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 28px}
+@media(max-width:760px){.lanes{grid-template-columns:1fr}}
+.tool .in{padding:16px 20px 18px;display:grid;gap:8px}
+.tool h4{font:700 19px var(--disp);margin:0;color:var(--ink)}
+.tool p{color:var(--muted);font-size:15px;margin:0}
+.tool .tags{margin:2px 0 0}
+.tool a{font:700 15px var(--disp);color:var(--cyan);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.tool:hover .cut{background:linear-gradient(135deg,var(--acc),var(--cyan))}
+.lane{display:flex;flex-direction:column;gap:16px}
+.lane .art{--c:14px;filter:drop-shadow(0 0 12px color-mix(in srgb,var(--acc) 35%,transparent))}
+.lane .art .cut{background:var(--acc)}
+.lane .art .in{background:linear-gradient(rgba(155,107,255,.08) 1px,transparent 1px) 0 0/18px 18px,linear-gradient(90deg,rgba(155,107,255,.08) 1px,transparent 1px) 0 0/18px 18px,var(--panel)}
+.lane .art svg{display:block;width:100%;height:110px;stroke:var(--acc);fill:none;stroke-width:2}
+.lane h3{font-size:24px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.lane > p{color:var(--muted);margin-top:-6px}
+.lane .empty{min-height:0}
+
+/* contact */
+.contact{background:linear-gradient(180deg,transparent,rgba(155,107,255,.12));border-top:1px solid var(--edge)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.contact p.lead{color:var(--muted);font-size:17px;max-width:46ch}
+.clist{display:grid;gap:14px;list-style:none;margin:0;padding:0}
+.clist .in{display:flex;align-items:center;gap:14px;padding:14px 18px;flex-wrap:wrap}
+.clist svg{width:24px;height:24px;flex:none;stroke:var(--mag);fill:none;stroke-width:1.7}
+.clist a{font-weight:500;text-decoration:none;overflow-wrap:normal;flex:1 1 auto}
+.clist a:hover{color:var(--cyan)}
+.copy{background:none;border:1px solid var(--edge);color:var(--muted);font:600 13px "Chakra Petch";min-height:36px;padding:0 12px;cursor:pointer}
+.copy:hover{color:var(--ink);border-color:var(--vio)}
+footer{border-top:1px solid var(--edge);color:var(--muted);font-size:14px;padding:22px 0}
+
+/* scroll reveal (only when JS runs) */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .rv.on{opacity:1;transform:none}
+
+@media(max-width:760px){
+  .menu{display:block}
+  .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--edge);padding:8px max(5vw,16px)}
+  .links.open{display:flex}
+  .links a{display:block;padding:12px 0}
+  .hero .wrap{grid-template-columns:1fr;min-height:0;padding-block:40px}
+  .hero::after{background:repeating-linear-gradient(0deg,rgba(0,0,0,.25) 0 1px,transparent 1px 3px),rgba(11,6,20,.78)}
+  .portrait{order:-1;max-width:260px}
+  .contact .wrap{grid-template-columns:1fr}
+  .job .in{padding:18px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">HK<b>Ü</b></a>
+    <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false" aria-controls="links">☰</button>
+    <ul class="links" id="links">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#tooling">AI tooling</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="status"><i></i>Open to new opportunities</span>
+      <p class="hello">Hello, I'm</p>
+      <h1><span class="glitch" data-text="Herbert-Ken Ümera">Herbert-Ken Ümera</span></h1>
+      <p class="role">Full stack software engineer</p>
+      <p class="intro">I'm a full stack software engineer with 6+ years of professional experience, working across Java, TypeScript and AI-assisted, agentic development. Currently open to new opportunities.</p>
+      <div class="ctas">
+        <a class="btn pri" href="#contact">Get in touch</a>
+        <a class="btn sec" href="#projects">See my projects</a>
+      </div>
+      <div class="facts">
+        <span><b>6+</b>years in industry</span>
+        <span><b>5</b>companies</span>
+        <span><b>Java · TS</b>core stack</span>
+      </div>
+    </div>
+    <div class="portrait">
+      <span class="tick a"></span><span class="tick b"></span>
+      <div class="cut"><div class="in"><img src="img/portrait.png" alt="Portrait of Herbert-Ken Ümera"></div></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band" id="experience">
+    <div class="wrap">
+      <h2 class="rv">Work <span>experience</span></h2>
+      <ol class="tl" id="jobs"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2 class="rv">Skills <span>&amp; stack</span></h2>
+      <div class="grid" id="cats"></div>
+    </div>
+  </section>
+
+  <section class="band" id="projects">
+    <div class="wrap">
+      <h2 class="rv">Side <span>projects</span></h2>
+      <div id="groups"></div>
+    </div>
+  </section>
+
+  <section class="band tooling" id="tooling">
+    <div class="wrap">
+      <h2 class="rv">AI <span>tooling</span></h2>
+      <p class="lead rv">The skills and agents I build to make AI-assisted development faster and more reliable.</p>
+      <div class="lanes" id="lanes"></div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div class="rv">
+        <h2>Get in <span>touch</span></h2>
+        <p class="lead">I'm looking for my next full stack role. If you're hiring or want to talk shop, I'd love to hear from you.</p>
+      </div>
+      <ul class="clist rv">
+        <li class="glow"><div class="cut"><div class="in">
+          <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6l9 7 9-7"/></svg>
+          <a href="mailto:herbertkenumera@gmail.com">herbertkenumera@gmail.com</a>
+          <button class="copy" id="copy" type="button">Copy</button>
+        </div></div></li>
+        <li class="glow"><div class="cut"><div class="in">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg>
+          <a href="https://www.linkedin.com/in/herbert-ken-ümera">linkedin.com/in/herbert-ken-ümera</a>
+        </div></div></li>
+        <li class="glow"><div class="cut"><div class="in">
+          <svg viewBox="0 0 24 24"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.3c3-.3 6-1.5 6-6.5a5 5 0 0 0-1.4-3.6 4.6 4.6 0 0 0-.1-3.6s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.2 4.9 1.5 4.9 1.5a4.6 4.6 0 0 0-.1 3.6A5 5 0 0 0 3.4 8.7c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.3V21"/></svg>
+          <a href="https://github.com/PlatypusIV">github.com/PlatypusIV</a>
+        </div></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© 2026 Herbert-Ken Ümera</div></footer>
+
+<script>
+{
+const jobs = [
+  {role:"Full Stack Software Engineer",org:"Yester Ltd",when:"Jun 2026 – Dec 2026",now:true,
+   items:["Built HR product modules for business trips, assets and expenses","Developed an AI chatbot pipeline and helped build the team's agentic development pipeline, plus my own AI tools to speed up delivery","Created a detailed backend testing suite","Specced features and user flows, and implemented BPMN business processes"],
+   tags:["Java","Quarkus","MariaDB","TypeScript","Vue","AWS","Claude Code"]},
+  {role:"Full Stack Software Engineer",org:"Eesti Energia",when:"Aug 2024 – Mar 2025",
+   items:["Built and maintained internal services","Developed a Kafka-based invoicing system"],tags:["Kafka"]},
+  {role:"Full Stack Software Engineer",org:"Coolbet",when:"Aug 2021 – Aug 2024",
+   items:["Built multiple back-office applications","Developed and maintained multiple backend services"]},
+  {role:"Software Engineer",org:"Fontakt",when:"Nov 2019 – Apr 2021",
+   items:["Maintained a CRM system used by clients","Built external add-ons and integrations for the CRM"]},
+  {role:"Frontend Developer",org:"Aiotex",when:"Mar 2019 – Oct 2019",
+   items:["Built a RabbitMQ monitoring system","Ported the company website to an Electron desktop app"],tags:["RabbitMQ","Electron"]}
+];
+const icons = {
+  front:'<path d="M3 4h18v13H3zM8 21h8M12 17v4"/><path d="M8 9l-2 2 2 2M16 9l2 2-2 2"/>',
+  back:'<rect x="4" y="3" width="16" height="6"/><rect x="4" y="15" width="16" height="6"/><path d="M8 6h.01M8 18h.01M12 9v6"/>',
+  data:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  ops:'<path d="M7 18a5 5 0 1 1 1-9.9A6 6 0 0 1 19.5 10 4 4 0 0 1 18 18z"/>',
+  game:'<path d="M6 8h12a4 4 0 0 1 4 4v1a4 4 0 0 1-7 2.6L14 14h-4l-1 1.6A4 4 0 0 1 2 13v-1a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3M16 12h.01M18 13.5h.01"/>',
+  desk:'<rect x="2" y="4" width="20" height="14"/><path d="M2 8h20M5 6h.01M8 6h.01M8 21h8M12 18v3"/><path d="M7 12l2 2-2 2M11 16h5"/>',
+  ai:'<rect x="6" y="6" width="12" height="12"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><path d="M10 10h4v4h-4z"/>'
+};
+const cats = [
+  {key:"ai",title:"AI & agentic development",note:"I use AI agents as part of everyday engineering: from building LLM-powered features to designing the pipelines and tools that let agents help ship software.",
+   items:["Claude Code / AI-assisted development","Agentic pipelines","LLM APIs & chatbots","MCP & tool building"]},
+  {key:"front",title:"Frontend",items:["TypeScript","React","Vue","HTML","CSS"]},
+  {key:"back",title:"Backend",items:["Java","Spring","Quarkus","Node.js","Express.js","BPMN"]},
+  {key:"data",title:"Data & messaging",items:["PostgreSQL","MariaDB","Kafka","RabbitMQ"]},
+  {key:"ops",title:"Cloud & DevOps",items:["AWS","Docker","Kubernetes"]},
+  {key:"desk",title:"Desktop development",items:["C++","Rust","raylib","SDL"]},
+  {key:"game",title:"Game development",items:["Godot","C#"]}
+];
+const groups = [
+  {key:"apps",title:"Apps",desc:"Web apps and tools, from small utilities to full stack projects.",
+   icon:'<path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/>'},
+  {key:"games",title:"Games",desc:"Games and game prototypes.",
+   icon:icons.game}
+];
+const made = {hand:{cls:"hand",label:"Hand-coded"}, ai:{cls:"aiw",label:"AI-developed"}};
+const lanes = [
+  {key:"skills",title:"Skills",cls:"hand",desc:"Reusable instructions and workflows that teach an AI agent how to do one specific job.",
+   items:[
+     {title:"spec",desc:"Interviews me about a feature, flow or system, then writes a Markdown spec (what and why, no code) that ends with commit-sized build tasks.",tags:["Claude Code","Spec-driven development"]},
+     {title:"Daily focus system",desc:"Three skills (daily, weekly, monthly) that run my Obsidian planning: daily check-ins per focus track, weekly reviews with progress checkpoints, and monthly reviews that flag stalled projects.",tags:["Claude Code","Obsidian","Automation"]}
+   ],
+   art:'<rect x="34" y="14" width="72" height="62"/><path d="M46 30h48M46 42h48M46 54h30"/><path d="M106 45h44M144 39l6 6-6 6"/><circle cx="182" cy="45" r="22"/><circle cx="182" cy="45" r="7" fill="currentColor" stroke="none" style="color:var(--acc)"/>'},
+  {key:"agents",title:"Agents",cls:"aiw",desc:"Single-purpose AI agents that take a task from start to finish.",
+   items:[
+     {title:"cpp-gui-builder",desc:"Builds C++ desktop GUIs in Qt 6, Dear ImGui, wxWidgets or GTKmm. Reads the project's conventions first, keeps UI separate from logic, then builds and smoke-runs the result.",tags:["Claude Code","C++","Qt","Dear ImGui"]},
+     {title:"cpp-gui-reviewer",desc:"Read-only reviewer for C++ GUI code: lifetime and threading bugs, framework misuse, accessibility and performance, with severity-ranked findings and a ship / fix-first verdict.",tags:["Claude Code","C++","Code review"]},
+     {title:"web-designer",desc:"Designs React + Vite sites without touching app code: a design doc, CSS tokens and a static mockup it screenshots and critiques, plus build notes for the developer.",tags:["Claude Code","Web design","React"]}
+   ],
+   art:'<polygon points="120,19 142.5,32 142.5,58 120,71 97.5,58 97.5,32"/><circle cx="120" cy="45" r="7" fill="currentColor" stroke="none" style="color:var(--acc)"/><path d="M56 26L97 37M184 30L143 38M172 76L140 60" stroke-dasharray="4 5"/><circle cx="50" cy="25" r="6"/><circle cx="190" cy="29" r="6"/><circle cx="177" cy="78" r="6"/>'},
+  {key:"mcp",title:"MCP servers",cls:"pipe",desc:"Model Context Protocol servers that give AI assistants new tools and data.",items:[],
+   art:'<rect x="26" y="16" width="64" height="16"/><rect x="26" y="37" width="64" height="16"/><rect x="26" y="58" width="64" height="16"/><path d="M36 24h.01M36 45h.01M36 66h.01" stroke-width="4" stroke-linecap="round"/><path d="M90 45h30M120 45L170 20M120 45h52M120 45l50 25"/><rect x="170" y="12" width="16" height="16"/><rect x="172" y="37" width="16" height="16"/><rect x="170" y="62" width="16" height="16"/>'},
+  {key:"pipes",title:"Agentic pipelines",cls:"aiw",desc:"Multi-step workflows where several agents plan, build, test and review together.",items:[],
+   art:'<circle cx="30" cy="45" r="13"/><circle cx="90" cy="45" r="13"/><circle cx="150" cy="45" r="13"/><circle cx="210" cy="45" r="13" fill="currentColor" style="color:var(--acc)"/><path d="M44 45h30M68 39l6 6-6 6M104 45h30M128 39l6 6-6 6M164 45h30M188 39l6 6-6 6"/><path d="M150 59v14H90V59" stroke-dasharray="4 5"/>'}
+];
+const projects = [
+  {title:"Tabletop tracker",cat:"apps",made:"hand",img:"img/tabletop.png",desc:"Initiative and effect tracker for D&D and similar tabletop RPGs.",
+   tags:["React","TypeScript","Vite","HTML","CSS"],demo:"https://platypusiv.github.io/tabletop_initiative_tracker/",gh:"https://github.com/PlatypusIV/tabletop_initiative_tracker"},
+  {title:"Conferencial",cat:"apps",made:"hand",img:"img/conferencial.png",desc:"Small technical assignment I did.",
+   tags:["React","TypeScript","Vite","Java","Spring","Docker"],gh:"https://github.com/PlatypusIV/conferencial"},
+  {title:"Spell Tapper",cat:"games",made:"hand",img:"img/spelltapper.png",desc:"Small mobile game idea. Work in progress.",
+   tags:["Godot","C#"],gh:"https://github.com/PlatypusIV/spellclicker"}
+];
+const tagList = t => t && t.length ? `<ul class="tags">${t.map(x=>`<li>${x}</li>`).join("")}</ul>` : "";
+
+document.getElementById("jobs").innerHTML = jobs.map(j=>`
+  <li class="job glow rv${j.now?" now":""}"><div class="cut"><div class="in">
+    <header><h3>${j.role}<small>${j.org}</small></h3><span class="when">${j.when}</span></header>
+    <ul>${j.items.map(i=>`<li>${i}</li>`).join("")}</ul>${tagList(j.tags)}
+  </div></div></li>`).join("");
+
+document.getElementById("cats").innerHTML = cats.map(c=>`
+  <div class="cat glow rv${c.key==="ai"?" ai":""}"><div class="cut"><div class="in">
+    <h3><svg viewBox="0 0 24 24" aria-hidden="true">${icons[c.key]}</svg>${c.title}</h3>
+    ${c.note?`<p>${c.note}</p>`:""}
+    <ul class="chips">${c.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+  </div></div></div>`).join("");
+
+const emptyCard = (img) => `
+  <div class="empty rv">
+    ${img?'<span class="sk img" aria-hidden="true"></span>':''}
+    <span class="sk t" aria-hidden="true"></span><span class="sk w80" aria-hidden="true"></span><span class="sk w50" aria-hidden="true"></span>
+    <span class="skt" aria-hidden="true"><span class="sk"></span><span class="sk"></span><span class="sk"></span></span>
+    <p>Coming soon</p>
+  </div>`;
+const projCard = (p) => `
+  <article class="proj glow rv ${made[p.made].cls}"><div class="cut"><div class="in">
+    <div class="shot"><span class="badge">${made[p.made].label}</span><img src="${p.img}" alt="Screenshot of ${p.title}" loading="lazy"></div>
+    <div class="pbody"><h3>${p.title}</h3><p>${p.desc}</p>${tagList(p.tags)}
+      <div class="plinks">${p.demo?`<a href="${p.demo}" target="_blank" rel="noopener noreferrer">Live demo ↗</a>`:""}<a href="${p.gh}" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div>
+    </div>
+  </div></div></article>`;
+const countLabel = (n,word) => n ? `${n} ${word}${n>1?"s":""}` : "Coming soon";
+
+document.getElementById("groups").innerHTML = groups.map(g=>{
+  const list = projects.filter(p=>p.cat===g.key);
+  if (!list.length) return "";
+  return `<div class="pgroup hand" data-group="${g.key}">
+    <div class="ghead rv"><svg viewBox="0 0 24 24" aria-hidden="true">${g.icon}</svg>
+      <div><h3>${g.title}</h3><p>${g.desc}</p></div><span class="count">${countLabel(list.length,"project")}</span></div>
+    <div class="pgrid">${list.map(projCard).join("")}</div>
+  </div>`;
+}).join("");
+
+// Lanes with no entries yet (MCP servers, Agentic pipelines) stay hidden until they get some.
+document.getElementById("lanes").innerHTML = lanes.filter(l=>l.items.length).map(l=>`
+  <div class="lane ${l.cls} rv">
+    <div class="art"><div class="cut"><div class="in"><svg viewBox="0 0 240 90" aria-hidden="true">${l.art}</svg></div></div></div>
+    <h3>${l.title}<span class="count">${countLabel(l.items.length, {skills:"skill",agents:"agent",mcp:"server",pipes:"pipeline"}[l.key])}</span></h3>
+    <p>${l.desc}</p>
+    ${l.items.length ? l.items.map(t=>`
+      <div class="tool glow"><div class="cut"><div class="in">
+        <h4>${t.title}</h4><p>${t.desc}</p>${tagList(t.tags)}
+        ${t.gh?`<a href="${t.gh}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>`:""}
+      </div></div></div>`).join("") : emptyCard(false)}
+  </div>`).join("");
+
+const menu = document.getElementById("menu"), links = document.getElementById("links");
+menu.addEventListener("click",()=>{const o=links.classList.toggle("open");menu.setAttribute("aria-expanded",o);menu.textContent=o?"✕":"☰"});
+links.addEventListener("click",e=>{if(e.target.closest("a")){links.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰"}});
+
+const copyBtn = document.getElementById("copy");
+copyBtn.addEventListener("click",async()=>{
+  try{await navigator.clipboard.writeText("herbertkenumera@gmail.com");copyBtn.textContent="Copied"}
+  catch{copyBtn.textContent="Copy failed"}
+  setTimeout(()=>copyBtn.textContent="Copy",1800);
+});
+
+if("IntersectionObserver" in window){
+  document.documentElement.classList.add("js");
+  const revealer = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");revealer.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll(".rv").forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+"ms";revealer.observe(el)});
+}
+}
+</script>
+</body>
+</html>
