@@ -51,6 +51,15 @@
     box-shadow: 0 0 14px var(--mag);
   }
 
+  // While another job is hovered or selected, the current job's diamond
+  // goes back to the plain outline so only one diamond is lit.
+  .tl:has(.job:hover) &.now:not(:hover)::before,
+  .tl:has(.active) &.now:not(.active)::before {
+    border-color: var(--vio);
+    background: var(--bg);
+    box-shadow: none;
+  }
+
   &:hover::before,
   &.active::before {
     border-color: var(--cyan);
