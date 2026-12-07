@@ -6,6 +6,7 @@ import Hero from "./components/Hero/Hero";
 import Navbar from "./components/Navbar/Navbar";
 import Projects from "./components/Projects/Projects";
 import Skills from "./components/Skills/Skills";
+import Tooling from "./components/Tooling/Tooling";
 import useReveal from "./hooks/useReveal";
 
 export default function App():JSX.Element {
@@ -18,6 +19,7 @@ export default function App():JSX.Element {
       <Experience />
       <Skills />
       <Projects />
+      <Tooling />
       <Contact />
     </div>
   )

@@ -1,6 +1,7 @@
 import React from 'react'
 import { getImageUrl } from '../../utils';
 import style from "./ProjectCard.module.scss";
+import accent from '../../styles/accent.module.scss';
 import Tags from '../Tags/Tags';
 
 interface Props {
@@ -18,8 +19,8 @@ interface Project {
 }
 
 const made: Record<string, {cls: string, label: string}> = {
-  hand: {cls: style.hand, label: "Hand-coded"},
-  ai: {cls: style.aiw, label: "AI-developed"},
+  hand: {cls: accent.hand, label: "Hand-coded"},
+  ai: {cls: accent.aiw, label: "AI-developed"},
 };
 
 export default function ProjectCard(props: Props):JSX.Element {

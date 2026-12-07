@@ -1,13 +1,5 @@
 @use "../../styles/panel";
 
-.hand {
-  --acc: var(--cyan);
-}
-
-.aiw {
-  --acc: var(--mag);
-}
-
 .proj {
   @include panel.glow(".cut");
 
