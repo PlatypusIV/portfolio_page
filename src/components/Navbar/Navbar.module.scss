@@ -1,90 +1,105 @@
-@import "../../vars.css";
-
-.navbar {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 61px;
-    padding-bottom: 20px;
-    z-index: 2;
-    margin: 0 10%;
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11, 6, 20, .82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--edge);
 }
 
-.title {
-    font-size: 22px;
-    font-weight: 600;
+.wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 max(5vw, 16px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+  gap: 16px;
+}
+
+.logo {
+  font: 700 20px var(--disp);
+  text-decoration: none;
+  letter-spacing: .5px;
+
+  b {
+    color: var(--mag);
+    text-shadow: 0 0 12px var(--mag);
+  }
+}
+
+.links {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  a {
     text-decoration: none;
-    color: var(--colors-text);
-    text-shadow:
-    3px 3px 0 #000;
+    color: var(--muted);
+    font-weight: 500;
+    position: relative;
+    padding: 10px 0;
+
+    &:hover {
+      color: var(--ink);
+    }
+
+    &::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 100%;
+      bottom: 4px;
+      height: 2px;
+      background: var(--cyan);
+      box-shadow: 0 0 8px var(--cyan);
+      transition: right .25s;
+    }
+
+    &:hover::after {
+      right: 0;
+    }
+  }
 }
 
 .menu {
-    display: flex;
-    gap: 47px;
-    list-style: none;
+  display: none;
+  background: none;
+  border: 1px solid var(--edge);
+  color: var(--ink);
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  font-size: 20px;
 }
 
-.menuItems {
-    display: flex;
-    gap: 27px;
-    list-style: none;
-}
+@media (max-width: 760px) {
+  .menu {
+    display: block;
+  }
 
-.menuItems a {
-    font-size: 20px;
-    color: var(--colors-text);
-    text-decoration: none;
-}
-
-.menuBtn {
+  .links {
     display: none;
-    cursor:pointer;
-}
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--edge);
+    padding: 8px max(5vw, 16px);
 
-@media screen and (max-width: 830px) {
-    .navbar {
-        flex-direction: column;
-        align-items: flex-start;
+    &.open {
+      display: flex;
     }
 
-    .menu {
-        position: absolute;
-        right: 0;
-        margin-right: 10%;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 11px;
-        z-index:3;
+    a {
+      display: block;
+      padding: 12px 0;
     }
-
-    .menuBtn {
-        display:block;
-    }
-
-    .menuItems {
-        display: none;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-between;
-        gap: 13px;
-        border-radius: 10px;
-        background: linear-gradient(90deg, rgba(165, 215, 232, 0.42) 0%, rgba(255,255,255,0) 100%);
-        padding: 24px 33px;
-        box-shadow: 0 0 4px 0 rgba(0,0,0,0.25);
-        text-shadow: 2px 2px #000;
-    }
-
-    .menuItems a {
-        background-color: transparent;
-        border: none;
-        text-decoration: none;
-        box-shadow: none;
-    }
-
-    .menuOpen {
-        display: flex;
-        z-index: 1;
-    }
+  }
 }
