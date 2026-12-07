@@ -37,6 +37,13 @@ Goal: the overall neon-noir feel and palette, with no names, logos, fonts or UI 
 - [ ] Rework Navbar, Hero, Experience, Projects and Contact `.module.scss` files to match
 - [ ] Mobile pass at 360 / 600 / 830 px
 
+### AI tooling section (redesign artifact: https://claude.ai/artifact/BR8jpnYCuspwut8i8L9pmG)
+Lanes, smallest to largest: Skills → Agents → MCP servers → Agentic pipelines.
+- [ ] Ship with only the lanes that have entries: Skills (spec, Daily focus system) and Agents (cpp-gui-builder, cpp-gui-reviewer, web-designer)
+- [ ] **Hide MCP servers and Agentic pipelines for now.** Show them once each has a few entries. They should look roughly like the current design: line drawing header, one-line description, count badge, cards (reference: artifact version `1796651726-ccb2`)
+- [ ] **Future: make every entry clickable** to open its details: the code for skills and MCP servers, the agent's logic/instructions for agents, and a pipeline schema/diagram for agentic pipelines
+- [ ] Add GitHub links to skill and agent cards once they're published
+
 ## M4 — Overall improvements
 ### Recruiter features
 - [ ] Hero CTA buttons: "Contact me" + "Download CV" (CV PDF in `public/`)
