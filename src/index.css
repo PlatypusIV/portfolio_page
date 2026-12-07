@@ -77,7 +77,7 @@ p {
   transition: opacity .7s, transform .7s;
 }
 
-.js .rv.on {
+.js .rv[data-on] {
   opacity: 1;
   transform: none;
 }

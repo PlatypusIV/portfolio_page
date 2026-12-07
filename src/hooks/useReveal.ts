@@ -1,7 +1,9 @@
 import { useEffect } from "react";
 
 // Scroll reveal: elements with the global class "rv" fade in once they
-// scroll into view. Styles live in index.css under .js .rv / .js .rv.on.
+// scroll into view. Styles live in index.css under .js .rv / .js .rv[data-on].
+// The revealed state is a data attribute, not a class: React rewrites className
+// on re-render (e.g. a clicked job card) and would wipe a class added here.
 export default function useReveal(): void {
   useEffect(() => {
     if (!("IntersectionObserver" in window)) return;
@@ -10,7 +12,7 @@ export default function useReveal(): void {
       (entries) =>
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.add("on");
+            entry.target.setAttribute("data-on", "");
             revealer.unobserve(entry.target);
           }
         }),
