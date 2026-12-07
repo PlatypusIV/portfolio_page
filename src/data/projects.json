@@ -3,7 +3,7 @@
         "title": "Tabletop tracker",
         "cat": "apps",
         "made": "hand",
-        "imageSource": "projects/TabletopTrackerMain.png",
+        "imageSource": "projects/TabletopTrackerMain.webp",
         "description": "Initiative and effect tracker for D&D and similar tabletop RPGs.",
         "skills": ["React", "TypeScript", "Vite", "HTML", "CSS"],
         "liveDemo": "https://platypusiv.github.io/tabletop_initiative_tracker/",
@@ -13,7 +13,7 @@
         "title": "Conferencial",
         "cat": "apps",
         "made": "hand",
-        "imageSource": "projects/ConferencialMain.png",
+        "imageSource": "projects/ConferencialMain.webp",
         "description": "Small technical assignment I did.",
         "skills": ["React", "TypeScript", "Vite", "Java", "Spring", "Docker"],
         "github": "https://github.com/PlatypusIV/conferencial"
@@ -22,7 +22,7 @@
         "title": "Spell Tapper",
         "cat": "games",
         "made": "hand",
-        "imageSource": "projects/SpellClickerRough.png",
+        "imageSource": "projects/SpellClickerRough.webp",
         "description": "Small mobile game idea. Work in progress.",
         "skills": ["Godot", "C#"],
         "github": "https://github.com/PlatypusIV/spellclicker"

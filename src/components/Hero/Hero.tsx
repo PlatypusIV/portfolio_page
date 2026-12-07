@@ -24,7 +24,7 @@ export default function Hero():JSX.Element {
         </div>
         <div className={style.portrait}>
           <span className={`${style.tick} ${style.a}`}></span><span className={`${style.tick} ${style.b}`}></span>
-          <div className={style.cut}><div className={style.in}><img src={getImageUrl("hero/heroImage.png")} alt="Portrait of Herbert-Ken Ümera" /></div></div>
+          <div className={style.cut}><div className={style.in}><img src={getImageUrl("hero/heroImage.webp")} alt="Portrait of Herbert-Ken Ümera" width="2048" height="1365" /></div></div>
         </div>
       </div>
     </header>
