@@ -11,7 +11,7 @@ export default function Hero():JSX.Element {
           <p className={style.hello}>Hello, I&apos;m</p>
           <h1><span className={style.glitch} data-text="Herbert-Ken Ümera">Herbert-Ken Ümera</span></h1>
           <p className={style.role}>Full stack &amp; AI engineer</p>
-          <p className={style.intro}>I&apos;m a full stack and AI engineer with 6+ years of professional experience, working across Java, TypeScript and AI-assisted, agentic development. Currently open to new opportunities.</p>
+          <p className={style.intro}>I&apos;m a full stack and AI engineer with 6+ years of professional experience, working across Java, TypeScript and AI-assisted, agentic development.</p>
           <div className={style.ctas}>
             <a className={`${style.btn} ${style.pri}`} href="#contact">Get in touch</a>
             <a className={`${style.btn} ${style.sec}`} href="#projects">See my projects</a>
