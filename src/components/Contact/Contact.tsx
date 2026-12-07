@@ -21,7 +21,7 @@ export default function Contact():JSX.Element {
       <div className={style.wrap}>
         <div className="rv">
           <h2>Get in <span>touch</span></h2>
-          <p className={style.lead}>I&apos;m looking for my next full stack role. If you&apos;re hiring or want to talk shop, I&apos;d love to hear from you.</p>
+          <p className={style.lead}>Got a team that could use a hand? Web, backend, desktop tools or games, I&apos;m happy to jump in wherever I&apos;m useful. Drop me a line and let&apos;s talk.</p>
         </div>
         <ul className={`${style.clist} rv`}>
           <li className={style.glow}><div className={style.cut}><div className={style.in}>
