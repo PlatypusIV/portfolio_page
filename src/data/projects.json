@@ -1,23 +1,29 @@
 [
     {
-        "title":"Tabletop tracker", 
-        "imageSource":"projects/TabletopTrackerMain.png",
-        "description":"Initiative and effect tracker for dnd and similar ttrpgs.",
-        "skills": ["React", "Typescript", "Vite", "Html", "Css"],
+        "title": "Tabletop tracker",
+        "cat": "apps",
+        "made": "hand",
+        "imageSource": "projects/TabletopTrackerMain.png",
+        "description": "Initiative and effect tracker for D&D and similar tabletop RPGs.",
+        "skills": ["React", "TypeScript", "Vite", "HTML", "CSS"],
         "liveDemo": "https://platypusiv.github.io/tabletop_initiative_tracker/",
         "github": "https://github.com/PlatypusIV/tabletop_initiative_tracker"
     },
     {
-        "title":"Conferencial", 
-        "imageSource":"projects/ConferencialMain.png",
-        "description":"Small technical assignment I did.",
-        "skills": ["React", "Typescript","Vite", "Java", "Spring", "Docker"],
+        "title": "Conferencial",
+        "cat": "apps",
+        "made": "hand",
+        "imageSource": "projects/ConferencialMain.png",
+        "description": "Small technical assignment I did.",
+        "skills": ["React", "TypeScript", "Vite", "Java", "Spring", "Docker"],
         "github": "https://github.com/PlatypusIV/conferencial"
     },
     {
-        "title":"Spell Tapper game", 
-        "imageSource":"projects/SpellClickerRough.png",
-        "description":"Small mobile game idea. WIP.",
+        "title": "Spell Tapper",
+        "cat": "games",
+        "made": "hand",
+        "imageSource": "projects/SpellClickerRough.png",
+        "description": "Small mobile game idea. Work in progress.",
         "skills": ["Godot", "C#"],
         "github": "https://github.com/PlatypusIV/spellclicker"
     }

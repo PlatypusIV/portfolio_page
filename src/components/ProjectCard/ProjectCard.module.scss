@@ -1,141 +1,102 @@
-@import '../../vars.css';
+@use "../../styles/panel";
 
-.container {
-    display: grid;
-    grid-template-columns: 100%;
-    // grid-template-rows: 30% 20% 20% 10% 20%;
-    border-radius: 10px;
-    background: linear-gradient(
-        90deg,
-        rgba(165, 215, 232, 0.42) 0%,
-        rgba(255, 255, 255, 0) 100%
-    );
-    box-shadow: 0 16px 14px 0 #04152d;
-    padding: 18px 24px 18px 24px;
-    max-width: 345px;
-    min-height: 550px;
-    max-height: 600px;
-    text-shadow: 3px 3px 0 #000;
+.hand {
+  --acc: var(--cyan);
 }
 
-// .container {
-//     display: flex;
-//     flex-direction: column;
-//     border-radius: 10px;
-//     background: linear-gradient(
-//         90deg,
-//         rgba(165, 215, 232, 0.42) 0%,
-//         rgba(255, 255, 255, 0) 100%
-//     );
-//     box-shadow: 0 16px 14px 0 #04152d;
-//     padding: 18px 24px 18px 24px;
-//     max-width: 345px;
-//     min-height: 550px;
-//     max-height: 600px;
-//     text-shadow: 3px 3px 0 #000;
-// }
-
-.container:hover {
-    max-width: 345px;
-    min-height: 550px;
-    max-height: 600px;
+.aiw {
+  --acc: var(--mag);
 }
 
-.image {
-    margin-bottom: 26px;
-    height: 200px;
+.proj {
+  @include panel.glow(".cut");
+
+  &:hover .shot img {
+    transform: scale(1.05);
+  }
+}
+
+.cut {
+  @include panel.cut;
+}
+
+.in {
+  @include panel.cutInner;
+  display: flex;
+  flex-direction: column;
+}
+
+.shot {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 1px solid var(--edge);
+
+  img {
     width: 100%;
-    grid-row: 1/3;
-    grid-column: 1/1;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .5s;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(0, 0, 0, .18) 0 1px, transparent 1px 3px);
+    pointer-events: none;
+  }
 }
 
-.textContainer {
-    height: 100px;
-    grid-row: 2/3;
-    grid-column: 1/1;
-    flex-grow: 1;
+.badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  font: 700 12px var(--disp);
+  padding: 4px 10px;
+  background: rgba(11, 6, 20, .85);
+  color: var(--acc);
+  border: 1px solid var(--acc);
 }
 
-.title {
-    font-size: 25px;
-    font-weight: 700;
+.pbody {
+  padding: 20px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex: 1;
+
+  h3 {
+    font-size: 22px;
+  }
+
+  p {
+    color: var(--muted);
+  }
+
+  .tags {
+    margin: 0;
+  }
 }
 
-.description {
-    margin-top: 6px;
-    font-size: 18px;
-    font-weight: 400;
-    flex: 0.3;
-}
+.plinks {
+  display: flex;
+  gap: 18px;
+  margin-top: auto;
+  padding-top: 6px;
 
-.skillsContainer {
-    margin: 4px 0px 4px 0px;
-    grid-row: 3/3;
-}
-
-.skills {
-    width: 100%;
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 4px;
-    list-style: none;
-}
-
-.skills li {
-    font-size: 16px;
-    font-weight: 300;
-    border-radius: 100px;
-    background: var(--colors-dark-secondary);
-    padding: 2px 16px;
-}
-
-.links {
-    width: 100%;
-    margin-top: 6px;
-    grid-row: 5/5;
-    display: flex;
-    flex-basis: calc(50% - 6px);
-    justify-content: space-between;
-    flex-direction: row;
-    align-items: center;
-    padding: 6px;
-    flex: 0.3;
-    flex-grow: 1;
-}
-
-.links a {
+  a {
+    font: 700 15px var(--disp);
+    color: var(--cyan);
     text-decoration: none;
-    font-size: 26px;
-    color: var(--colors-text);
-    margin: 0px 6px 0px 6px;
-}
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
 
-.links a:last-child:nth-child(odd) {
-    margin: 6px auto 0px auto;
-}
-
-@media screen and (max-width: 830px) {
-    .container {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-around;
+    &:hover {
+      text-shadow: 0 0 10px var(--cyan);
     }
-
-    .title {
-        font-size: 20px;
-        font-weight: 700;
-    }
-
-    .description {
-        font-size: 14px;
-    }
-
-    .skills li {
-        font-size: 16px;
-    }
-
-    .links a {
-        font-size: 18px;
-    }
+  }
 }
