@@ -1,0 +1,34 @@
+// Cut-corner panel: the outer element is the edge colour, a 1px padding
+// shows it as a border, and the inner element (.in) carries the fill.
+// Size the corner with --c (default 16px from vars.css).
+
+@mixin cut {
+  clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, var(--c) 100%, 0 calc(100% - var(--c)));
+  background: var(--edge);
+  padding: 1px;
+}
+
+@mixin cutInner {
+  clip-path: inherit;
+  background: var(--panel);
+  height: 100%;
+}
+
+// Glow hover for a wrapper around a cut panel. $cut is the selector of the
+// panel inside it, e.g. `@include glow(".cut")` in a module that also defines .cut.
+@mixin glow($cut) {
+  transition: filter .3s, transform .3s;
+
+  > #{$cut} {
+    height: 100%;
+  }
+
+  &:hover {
+    filter: drop-shadow(0 0 10px rgba(255, 47, 210, .55));
+    transform: translateY(-3px);
+
+    #{$cut} {
+      background: linear-gradient(135deg, var(--mag), var(--cyan));
+    }
+  }
+}

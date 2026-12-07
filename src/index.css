@@ -1,10 +1,108 @@
+@import "./vars.css";
+
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Outfit", Arial, Helvetica, sans-serif;
+  min-width: 0;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 76px;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--body);
+  overflow-x: clip;
+}
+
+/* Drifting background grid */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    linear-gradient(rgba(155, 107, 255, .07) 1px, transparent 1px) 0 0 / 48px 48px,
+    linear-gradient(90deg, rgba(155, 107, 255, .07) 1px, transparent 1px) 0 0 / 48px 48px;
+  mask: radial-gradient(ellipse at 50% 30%, #000 20%, transparent 75%);
+  animation: drift 30s linear infinite;
+}
+
+@keyframes drift {
+  to {
+    background-position: 0 48px, 48px 0;
+  }
+}
+
+a {
+  color: inherit;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--disp);
+  line-height: 1.05;
+  margin: 0;
+  text-wrap: balance;
+}
+
+h2 {
+  font-size: clamp(32px, 4.5vw, 48px);
+  margin-bottom: 28px;
+}
+
+h2 span {
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(38, 231, 255, .55);
+}
+
+p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
+}
+
+/* Scroll reveal (only when JS runs, see useReveal) */
+.js .rv {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s, transform .7s;
+}
+
+.js .rv.on {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .js .rv {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media print {
+  .js .rv {
+    opacity: 1;
+    transform: none;
+  }
 }

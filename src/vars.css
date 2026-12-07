@@ -1,13 +1,31 @@
 :root {
-    /* Colors */
-    --colors-text: #fff;
-    --colors-dark-text: #000;
-    --colors-primary: #1F2833;
-    --colors-secondary:#C5C6C7;
-    --colors-dark: #190061;
-    --colors-dark-secondary: #0f0b1b;
-    --colors-bg: #0B0C10;
+  color-scheme: dark;
 
-    /* Font */
-    --font-roboto: "Roboto";
+  /* Palette */
+  --bg: #0b0614;
+  --bg2: #120a20;
+  --panel: #150c26;
+  --edge: #33204f;
+  --ink: #f1ecff;
+  --muted: #b3a6d4;
+  --mag: #ff2fd2;
+  --cyan: #26e7ff;
+  --vio: #9b6bff;
+
+  /* Cut-corner size for panels */
+  --c: 16px;
+
+  /* Fonts */
+  --disp: "Chakra Petch", system-ui, sans-serif;
+  --body: "IBM Plex Sans", system-ui, sans-serif;
+
+  /* Legacy tokens, still used by components not yet ported to the redesign */
+  --colors-text: #fff;
+  --colors-dark-text: #000;
+  --colors-primary: #1F2833;
+  --colors-secondary:#C5C6C7;
+  --colors-dark: #190061;
+  --colors-dark-secondary: #0f0b1b;
+  --colors-bg: #0B0C10;
+  --font-roboto: "Roboto";
 }
