@@ -19,7 +19,7 @@ export default function Hero():JSX.Element {
           <div className={style.facts}>
             <span><b>6+</b>years in industry</span>
             <span><b>Java · TS</b>core stack</span>
-            <span><b>Remote</b>or on-site in Tallinn</span>
+            <span><b>AI</b>agentic workflows</span>
           </div>
         </div>
         <div className={style.portrait}>
