@@ -81,17 +81,6 @@
   }
 }
 
-.footer {
-  border-top: 1px solid var(--edge);
-  color: var(--muted);
-  font-size: 14px;
-  padding: 22px 0;
-}
-
-.footerWrap {
-  @include layout.wrap;
-}
-
 @media (max-width: 760px) {
   .wrap {
     grid-template-columns: 1fr;

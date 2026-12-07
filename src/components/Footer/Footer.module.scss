@@ -1,0 +1,12 @@
+@use "../../styles/layout";
+
+.footer {
+  border-top: 1px solid var(--edge);
+  color: var(--muted);
+  font-size: 14px;
+  padding: 22px 0;
+}
+
+.wrap {
+  @include layout.wrap;
+}
