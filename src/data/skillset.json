@@ -4,8 +4,8 @@
      "items": ["Claude Code / AI-assisted development", "Agentic pipelines", "LLM APIs & chatbots", "MCP & tool building"]},
     {"key": "front", "title": "Frontend", "items": ["TypeScript", "React", "Vue", "HTML", "CSS"]},
     {"key": "back", "title": "Backend", "items": ["Java", "Spring", "Quarkus", "Node.js", "Express.js", "BPMN"]},
-    {"key": "data", "title": "Data & messaging", "items": ["PostgreSQL", "MariaDB", "Kafka", "RabbitMQ"]},
-    {"key": "ops", "title": "Cloud & DevOps", "items": ["AWS", "Docker", "Kubernetes"]},
+    {"key": "data", "title": "Data & messaging", "items": ["PostgreSQL", "MariaDB", "Redis", "Kafka", "RabbitMQ"]},
+    {"key": "ops", "title": "Cloud & DevOps", "items": ["AWS", "Azure", "Docker", "Kubernetes"]},
     {"key": "desk", "title": "Desktop development", "items": ["C++", "Rust", "raylib", "SDL"]},
-    {"key": "game", "title": "Game development", "items": ["Godot", "C#"]}
+    {"key": "game", "title": "Game development", "items": ["Godot", "C#", "Rust", "C++", "raylib"]}
 ]

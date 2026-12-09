@@ -4,12 +4,14 @@
      "tags": ["Java", "Quarkus", "MariaDB", "TypeScript", "Vue", "AWS", "Claude Code"]},
     {"role": "Full Stack Software Engineer", "organisation": "Eesti Energia", "startDate": "Aug 2024", "endDate": "Mar 2025",
      "experiences": ["Built and maintained internal services", "Developed a Kafka-based invoicing system"],
-     "tags": ["Kafka"]},
+     "tags": ["Java", "Spring", "React", "TypeScript", "C#", "SQL", "Kafka", "Azure"]},
     {"role": "Full Stack Software Engineer", "organisation": "Coolbet", "startDate": "Aug 2021", "endDate": "Aug 2024",
-     "experiences": ["Built multiple back-office applications", "Developed and maintained multiple backend services"]},
+     "experiences": ["Built multiple back-office applications", "Developed and maintained multiple backend services"],
+     "tags": ["Express.js", "TypeScript", "React", "Redis", "PostgreSQL", "Kafka"]},
     {"role": "Software Engineer", "organisation": "Fontakt", "startDate": "Nov 2019", "endDate": "Apr 2021",
-     "experiences": ["Maintained a CRM system used by clients", "Built external add-ons and integrations for the CRM"]},
+     "experiences": ["Maintained a CRM system used by clients", "Built external add-ons and integrations for the CRM"],
+     "tags": ["React", "JavaScript", "Express.js", "PostgreSQL"]},
     {"role": "Frontend Developer", "organisation": "Aiotex", "startDate": "Mar 2019", "endDate": "Oct 2019",
      "experiences": ["Built a RabbitMQ monitoring system", "Ported the company website to an Electron desktop app"],
-     "tags": ["RabbitMQ", "Electron"]}
+     "tags": ["JavaScript", "React", "C#", "WPF", "RabbitMQ", "Electron"]}
 ]

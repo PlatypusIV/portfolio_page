@@ -1,21 +1,10 @@
 [
     {"key": "skills", "title": "Skills", "accent": "hand",
-     "desc": "Reusable instructions and workflows that teach an AI agent how to do one specific job.",
-     "items": [
-        {"title": "spec", "desc": "Interviews me about a feature, flow or system, then writes a Markdown spec (what and why, no code) that ends with commit-sized build tasks.", "tags": ["Claude Code", "Spec-driven development"]},
-        {"title": "Daily focus system", "desc": "Three skills (daily, weekly, monthly) that run my Obsidian planning: daily check-ins per focus track, weekly reviews with progress checkpoints, and monthly reviews that flag stalled projects.", "tags": ["Claude Code", "Obsidian", "Automation"]}
-     ]},
+     "desc": "Reusable instructions and workflows that teach an AI agent how to do one specific job."},
     {"key": "agents", "title": "Agents", "accent": "aiw",
-     "desc": "Single-purpose AI agents that take a task from start to finish.",
-     "items": [
-        {"title": "cpp-gui-builder", "desc": "Builds C++ desktop GUIs in Qt 6, Dear ImGui, wxWidgets or GTKmm. Reads the project's conventions first, keeps UI separate from logic, then builds and smoke-runs the result.", "tags": ["Claude Code", "C++", "Qt", "Dear ImGui"]},
-        {"title": "cpp-gui-reviewer", "desc": "Read-only reviewer for C++ GUI code: lifetime and threading bugs, framework misuse, accessibility and performance, with severity-ranked findings and a ship / fix-first verdict.", "tags": ["Claude Code", "C++", "Code review"]},
-        {"title": "web-designer", "desc": "Designs React + Vite sites without touching app code: a design doc, CSS tokens and a static mockup it screenshots and critiques, plus build notes for the developer.", "tags": ["Claude Code", "Web design", "React"]}
-     ]},
+     "desc": "Single-purpose AI agents that take a task from start to finish."},
     {"key": "mcp", "title": "MCP servers", "accent": "pipe",
-     "desc": "Model Context Protocol servers that give AI assistants new tools and data.",
-     "items": []},
+     "desc": "Model Context Protocol servers that give AI assistants new tools and data."},
     {"key": "pipes", "title": "Agentic pipelines", "accent": "aiw",
-     "desc": "Multi-step workflows where several agents plan, build, test and review together.",
-     "items": []}
+     "desc": "Multi-step workflows where several agents plan, build, test and review together."}
 ]

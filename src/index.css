@@ -10,6 +10,11 @@ html {
   scroll-padding-top: 76px;
 }
 
+/* Set while the tool details modal is open, so the page behind it doesn't scroll */
+html.modal-open {
+  overflow: hidden;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -89,7 +94,8 @@ p {
 
   *,
   *::before,
-  *::after {
+  *::after,
+  *::backdrop {
     animation: none !important;
     transition: none !important;
   }

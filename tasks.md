@@ -48,7 +48,8 @@ Lanes, smallest to largest: Skills → Agents → MCP servers → Agentic pipeli
 - [x] Ship with only the lanes that have entries: Skills (spec, Daily focus system) and Agents (cpp-gui-builder, cpp-gui-reviewer, web-designer)
 - [x] **Hide MCP servers and Agentic pipelines for now.** Show them once each has a few entries. They should look roughly like the current design: line drawing header, one-line description, count badge, cards (reference: artifact version `1796651726-ccb2`)
 - [ ] **Future: make every entry clickable** to open its details: the code for skills and MCP servers, the agent's logic/instructions for agents, and a pipeline schema/diagram for agentic pipelines
-- [ ] Add GitHub links to skill and agent cards once they're published
+- [x] Add GitHub links to skill and agent cards once they're published
+  - Cards are now built from github.com/PlatypusIV/AI-tooling by `scripts/sync-tooling.mjs` (frontmatter `portfolio:` block); builder/reviewer pairs and the daily/weekly/monthly skills share one card
 
 ## M4 — Overall improvements
 ### Recruiter features
